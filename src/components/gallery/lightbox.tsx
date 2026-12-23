@@ -33,7 +33,7 @@ export function Lightbox({ items, start, strings, onClose }: Props) {
   };
 
   const control =
-    "grid size-12 place-items-center text-ivory transition-colors duration-300 hover:bg-ivory hover:text-ink";
+    "grid size-12 place-items-center text-ivory transition-colors duration-300 hover:bg-ivory hover:text-ink active:bg-ivory active:text-ink";
 
   return (
     <dialog
@@ -49,7 +49,7 @@ export function Lightbox({ items, start, strings, onClose }: Props) {
       className="sheet fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-[#14292f] text-ivory"
     >
       <div className="flex h-full flex-col">
-        <div className="flex shrink-0 items-center justify-between py-2 pr-2 pl-5">
+        <div className="flex shrink-0 items-center justify-between py-2 pr-[max(0.5rem,var(--notch))] pl-[var(--edge)]">
           <p className="tabular-nums" aria-live="polite">
             <span className="sr-only">{items[index]?.caption}, </span>
             {index + 1} {strings.of} {items.length}
@@ -89,7 +89,7 @@ export function Lightbox({ items, start, strings, onClose }: Props) {
             </li>
           ))}
         </ul>
-        <div className="flex shrink-0 items-center justify-between gap-4 py-2 pr-2 pl-5">
+        <div className="flex shrink-0 items-center justify-between gap-4 pt-2 pr-[max(0.5rem,var(--notch))] pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[var(--edge)]">
           <p>{items[index]?.caption}</p>
           <div className="flex">
             <button type="button" className={control} aria-label={strings.previous} onClick={() => go(-1)}>

@@ -45,33 +45,37 @@ export function ReservationProvider({ children, strings, rooms, locale }: Props)
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        <div className="min-h-full px-5 pt-5 pb-10 sm:px-12 sm:pt-8 sm:pb-14">
-          <div className="flex justify-end">
+        <div className="min-h-full px-[var(--edge)] sm:px-12 sm:pt-6 sm:pb-14">
+          <div className="sticky top-0 z-10 -mx-1 flex items-center justify-between gap-3 bg-ivory px-1 pt-3 pb-2 sm:pt-4">
+            <h2 id="reservation-title" className="display-lg !text-[clamp(2.125rem,10vw,3.5rem)]">
+              {strings.title}
+            </h2>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label={strings.close}
-              className="-mr-3 grid size-12 place-items-center transition-colors hover:text-clay"
+              className="-mr-3 grid size-12 shrink-0 place-items-center transition-colors hover:text-clay"
             >
               <X size={24} strokeWidth={1.5} aria-hidden />
             </button>
           </div>
-          <h2 id="reservation-title" className="display-lg mt-4 !text-[clamp(2.5rem,6vw,3.75rem)]">
-            {strings.title}
-          </h2>
-          <p className="mt-4 mb-8 max-w-[42ch] text-bark">{strings.intro}</p>
+          <p className="mt-2 mb-7 max-w-[42ch] text-bark sm:mt-4 sm:mb-9">{strings.intro}</p>
           <ReservationForm
             key={request.count}
             strings={strings}
             rooms={rooms}
             locale={locale}
             initialRoom={request.room}
+            pinned
           />
         </div>
       </dialog>
     </ReservationContext>
   );
 }
+
+/** Opens the inquiry, optionally with a room already chosen. */
+export const useReservation = () => useContext(ReservationContext);
 
 type ButtonProps = {
   children: ReactNode;
@@ -83,7 +87,7 @@ type ButtonProps = {
 };
 
 export function ReserveButton({ children, room, variant = "clay", className = "", bare }: ButtonProps) {
-  const open = useContext(ReservationContext);
+  const open = useReservation();
   return (
     <button
       type="button"

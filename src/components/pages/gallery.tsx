@@ -8,9 +8,9 @@ export function GalleryPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
     <>
-      <div className="shell pt-32 pb-[clamp(6rem,13vw,14rem)] md:pt-48">
+      <div className="shell pt-28 pb-[clamp(5rem,13vw,14rem)] md:pt-48">
         <h1 className="enter display-xl max-w-[11ch]">{t.gallery.title}</h1>
-        <p className="enter lead mt-6 mb-10 max-w-[44ch] text-bark md:mb-16">{t.gallery.lead}</p>
+        <p className="enter lead mt-5 mb-6 max-w-[44ch] text-bark md:mb-16">{t.gallery.lead}</p>
         <GalleryGrid items={galleryItems(locale)} strings={t.gallery} />
       </div>
       <FinalCta locale={locale} ending="quiet" />

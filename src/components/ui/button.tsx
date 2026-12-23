@@ -6,7 +6,7 @@ const base =
 
 const variants = {
   clay: "bg-clay text-ivory [--tide:var(--color-ocean)]",
-  ivory: "bg-ivory text-ink hover:text-ivory [--tide:var(--color-clay)]",
+  ivory: "bg-ivory text-ink hover:text-ivory active:text-ivory [--tide:var(--color-clay)]",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

@@ -14,12 +14,12 @@ export function LocationPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
     <>
-      <div className="relative h-[62svh] min-h-96 overflow-hidden md:h-[74svh]">
+      <div className="relative h-[52svh] min-h-72 overflow-hidden md:h-[74svh]">
         <Photo
           photo="shore"
           locale={locale}
           preload
-          sizes="(min-width: 48rem) 112vw, 250vw"
+          sizes="(min-width: 48rem) 112vw, 150vw"
           className="enter-image"
         />
         <div
@@ -27,7 +27,7 @@ export function LocationPage({ locale }: { locale: Locale }) {
           className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(20_41_47/0.7),rgb(20_41_47/0)_34%)]"
         />
       </div>
-      <section className="shell pt-12 pb-[clamp(6rem,11vw,12rem)] md:pt-20">
+      <section className="shell pt-12 pb-[clamp(5rem,11vw,12rem)] md:pt-20">
         <h1 className="enter display-xl max-w-[13ch]">{t.location.title}</h1>
         <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:mt-20 lg:grid-cols-12">
           <div className="lg:col-span-7 lg:col-start-4">

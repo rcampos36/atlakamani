@@ -13,9 +13,9 @@ export function SurfPage({ locale }: { locale: Locale }) {
   return (
     <>
       {/* The overcast sky of the photograph is the same ivory as the page, so one runs into the other. */}
-      <section className="relative overflow-hidden pt-32 md:pt-44">
+      <section className="relative overflow-hidden pt-28 md:pt-44">
         <div className="shell relative z-10 grid grid-cols-1 items-end gap-x-10 gap-y-7 lg:grid-cols-12">
-          <h1 className="enter display-xl max-w-[15ch] !text-[clamp(3.25rem,7.6vw,9.5rem)] lg:col-span-8">
+          <h1 className="enter display-xl max-w-[15ch] sm:!text-[clamp(3.5rem,7.6vw,9.5rem)] lg:col-span-8">
             {t.surf.title}
           </h1>
           <p className="enter lead max-w-[36ch] text-bark lg:col-span-4">{t.surf.lead}</p>
@@ -26,14 +26,14 @@ export function SurfPage({ locale }: { locale: Locale }) {
             locale={locale}
             preload
             focus="42% 50%"
-            sizes="(min-width: 40rem) 100vw, 190vw"
+            sizes="(min-width: 40rem) 100vw, 140vw"
           />
         </div>
       </section>
 
-      <section aria-labelledby="boards-title" className="grid grid-cols-12 gap-y-12 pt-[clamp(6rem,13vw,14rem)]">
+      <section aria-labelledby="boards-title" className="grid grid-cols-12 gap-y-12 pt-[clamp(5rem,13vw,14rem)]">
         <ImageReveal className="col-span-11 aspect-[3/4] md:col-span-7">
-          <Photo photo="boardRackClose" locale={locale} sizes="(min-width: 48rem) 59vw, 92vw" />
+          <Photo photo="boardRackClose" locale={locale} sizes="(min-width: 48rem) 59vw, 75vw" />
         </ImageReveal>
         <Reveal className="edge-r max-md:edge-l col-span-12 md:col-span-4 md:col-start-9 md:self-center">
           <h2 id="boards-title" className="display-lg">
@@ -45,9 +45,9 @@ export function SurfPage({ locale }: { locale: Locale }) {
         </Reveal>
       </section>
 
-      <section aria-labelledby="more-title" className="pt-[clamp(6rem,13vw,14rem)]">
+      <section aria-labelledby="more-title" className="pt-[clamp(5rem,13vw,14rem)]">
         <Parallax className="h-[max(80svh,30rem)] lg:h-[max(100svh,44rem)]">
-          <Photo photo="paddlingOut" locale={locale} sizes="(min-width: 48rem) 110vw, 330vw" />
+          <Photo photo="paddlingOut" locale={locale} sizes="(min-width: 48rem) 110vw, 200vw" />
         </Parallax>
         <div className="shell section-y">
           <Reveal>

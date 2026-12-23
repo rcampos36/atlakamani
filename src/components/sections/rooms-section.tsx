@@ -24,7 +24,7 @@ export function RoomsSection({ locale }: { locale: Locale }) {
     };
   });
   return (
-    <section aria-labelledby="rooms-title" className="pt-[clamp(6rem,17vw,18rem)]">
+    <section aria-labelledby="rooms-title" className="pt-[clamp(5rem,17vw,18rem)]">
       <RoomShowcase
         rooms={items}
         strings={{ perNight: t.common.perNight, reserve: t.common.reserve }}

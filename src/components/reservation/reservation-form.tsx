@@ -15,6 +15,8 @@ type Props = {
   rooms: RoomOption[];
   locale: Locale;
   initialRoom?: string;
+  /** In the sheet on phones, the button stays in reach while the form scrolls. */
+  pinned?: boolean;
 };
 
 function localToday() {
@@ -32,7 +34,7 @@ function nextDay(iso: string) {
   return date.toISOString().slice(0, 10);
 }
 
-export function ReservationForm({ strings, rooms, locale, initialRoom = "" }: Props) {
+export function ReservationForm({ strings, rooms, locale, initialRoom = "", pinned }: Props) {
   const id = useId();
   const [arrival, setArrival] = useState("");
   const [departure, setDeparture] = useState("");
@@ -68,10 +70,12 @@ export function ReservationForm({ strings, rooms, locale, initialRoom = "" }: Pr
           document.getElementById(`${id}-${pastArrival ? "arrival" : "departure"}`)?.focus();
           return;
         }
-        window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+        const link = document.createElement("a");
+        Object.assign(link, { href: whatsappUrl(message), target: "_blank", rel: "noopener noreferrer" });
+        link.click();
       }}
     >
-      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-8 sm:gap-y-6">
         <div>
           <label htmlFor={`${id}-arrival`} className="text-[0.9375rem] text-bark">
             {strings.arrival}
@@ -102,7 +106,7 @@ export function ReservationForm({ strings, rooms, locale, initialRoom = "" }: Pr
             aria-describedby={`${id}-error`}
           />
         </div>
-        <div>
+        <div className="max-sm:col-span-2">
           <label htmlFor={`${id}-guests`} className="text-[0.9375rem] text-bark">
             {strings.guests}
           </label>
@@ -119,7 +123,7 @@ export function ReservationForm({ strings, rooms, locale, initialRoom = "" }: Pr
             <option>{strings.more}</option>
           </select>
         </div>
-        <div>
+        <div className="max-sm:col-span-2">
           <label htmlFor={`${id}-room`} className="text-[0.9375rem] text-bark">
             {strings.room}
           </label>
@@ -148,10 +152,18 @@ export function ReservationForm({ strings, rooms, locale, initialRoom = "" }: Pr
         <p className="mt-1 text-[0.9375rem] leading-relaxed whitespace-pre-line">{message}</p>
       </div>
 
-      <button type="submit" className={buttonClass("clay", "mt-8 w-full")}>
-        {strings.submit}
-      </button>
-      <p className="mt-4 text-[0.9375rem] leading-relaxed text-bark">{strings.notice}</p>
+      <p className="mt-6 text-[0.9375rem] leading-relaxed text-bark">{strings.notice}</p>
+      <div
+        className={
+          pinned
+            ? "mt-5 max-sm:sticky max-sm:bottom-0 max-sm:-mx-[var(--edge)] max-sm:bg-ivory max-sm:px-[var(--edge)] max-sm:pt-3 max-sm:pb-[max(1rem,env(safe-area-inset-bottom))] max-sm:shadow-[0_-1px_0_rgb(116_101_88/0.25)] sm:mt-8"
+            : "mt-8"
+        }
+      >
+        <button type="submit" className={buttonClass("clay", "w-full")}>
+          {strings.submit}
+        </button>
+      </div>
     </form>
   );
 }

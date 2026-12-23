@@ -21,15 +21,18 @@
 
 @layer base {
   html {
-    --edge: 1.25rem;
+    /* Never less than the notch or rounded corner of a phone held sideways. */
+    --notch: max(env(safe-area-inset-left), env(safe-area-inset-right));
+    --edge: max(1.25rem, var(--notch));
     background: var(--color-ivory);
     scroll-padding-top: 6rem;
+    scroll-padding-bottom: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   @media (width >= 48rem) {
     html {
-      --edge: 2.5rem;
+      --edge: max(2.5rem, var(--notch));
     }
   }
   @media (width >= 80rem) {
@@ -64,9 +67,16 @@
     text-wrap: pretty;
   }
 
+  a,
   button,
   select,
-  summary {
+  input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select {
     cursor: pointer;
   }
 
@@ -85,11 +95,8 @@
   width: 100%;
   max-width: 110rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: var(--edge);
 
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
   @media (width >= 80rem) {
     padding-inline: 4rem;
   }
@@ -105,25 +112,33 @@
 }
 
 @utility section-y {
-  padding-block: clamp(6rem, 13vw, 14rem);
+  padding-block: clamp(5rem, 13vw, 14rem);
 }
 
 @utility display-xl {
   font-family: var(--font-display);
   font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: clamp(3.25rem, 9vw, 11.5rem);
+  font-size: clamp(2.75rem, 14vw, 3.875rem);
   line-height: 0.9;
   letter-spacing: -0.035em;
+
+  @media (width >= 40rem) {
+    font-size: clamp(3.875rem, 9vw, 11.5rem);
+  }
 }
 
 @utility display-lg {
   font-family: var(--font-display);
   font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: clamp(2.625rem, 5.6vw, 6.5rem);
+  font-size: clamp(2.375rem, 11.25vw, 3rem);
   line-height: 0.96;
   letter-spacing: -0.026em;
+
+  @media (width >= 40rem) {
+    font-size: clamp(3rem, 5.6vw, 6.5rem);
+  }
 }
 
 @utility display-md {
@@ -148,9 +163,14 @@
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.5rem) / 100% 1px no-repeat;
   transition: background-size 500ms var(--ease-tide);
 
-  &:hover {
-    background-size: 0% 1px;
-    background-position: 100% calc(100% - 0.5rem);
+  @media (hover: hover) {
+    &:hover {
+      background-size: 0% 1px;
+      background-position: 100% calc(100% - 0.5rem);
+    }
+  }
+  &:active {
+    opacity: 0.6;
   }
 }
 
@@ -164,6 +184,12 @@
   color: var(--color-ink);
   font-size: 1.0625rem;
   appearance: none;
+  min-width: 0;
+  text-align: left;
+
+  &::-webkit-date-and-time-value {
+    text-align: left;
+  }
   transition: border-color 200ms;
 
   &:hover,
@@ -202,7 +228,7 @@
 @utility tide {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   transition: color 450ms var(--ease-tide);
 
   &::before {
@@ -215,8 +241,15 @@
     transition: transform 650ms var(--ease-tide);
   }
 
-  &:hover::before {
+  /* On touch screens the fill answers the finger, then goes; it never stays behind. */
+  @media (hover: hover) {
+    &:hover::before {
+      transform: none;
+    }
+  }
+  &:active::before {
     transform: none;
+    transition-duration: 160ms;
   }
 }
 
@@ -253,15 +286,23 @@ dialog.sheet {
     opacity: 0;
   }
   dialog.sheet-side[open] {
-    transform: translateX(2.5rem);
+    transform: var(--away);
   }
   dialog.sheet[open]::backdrop {
     background: rgb(20 41 47 / 0);
   }
 }
 
-dialog.sheet-side:not([open]) {
-  transform: translateX(2.5rem);
+/* Rises from the bottom on phones, where the thumb is; from the side on wider screens. */
+dialog.sheet-side {
+  --away: translateY(3rem);
+
+  @media (width >= 40rem) {
+    --away: translateX(2.5rem);
+  }
+  &:not([open]) {
+    transform: var(--away);
+  }
 }
 
 /* ---------- Page changes ---------- */

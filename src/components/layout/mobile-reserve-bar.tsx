@@ -30,8 +30,8 @@ export function MobileReserveBar({ label, price }: { label: string; price: strin
     <aside
       aria-label={label}
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 bg-ivory px-5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-ink shadow-[0_-1px_0_rgb(116_101_88/0.3)] transition-transform duration-500 ease-tide sm:hidden ${
-        visible ? "" : "translate-y-full"
+      className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 bg-ivory px-[var(--edge)] pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-ink shadow-[0_-1px_0_rgb(116_101_88/0.3)] transition-transform duration-500 ease-tide sm:hidden ${
+        visible ? "" : "translate-y-[calc(100%+2px)]"
       }`}
     >
       <p className="text-[0.9375rem] leading-tight">{price}</p>

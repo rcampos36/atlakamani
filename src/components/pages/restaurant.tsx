@@ -17,12 +17,12 @@ export function RestaurantPage({ locale }: { locale: Locale }) {
     <>
       <div className="bg-palm text-ivory">
         <section className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="relative h-[72svh] min-h-96 overflow-hidden lg:col-span-6 lg:h-[max(100svh,46rem)]">
+          <div className="relative h-[60svh] min-h-80 md:h-[72svh] overflow-hidden lg:col-span-6 lg:h-[max(100svh,46rem)]">
             <Photo
               photo="diningTerrace"
               locale={locale}
               preload
-              sizes="(min-width: 64rem) 52vw, 100vw"
+              sizes="(min-width: 64rem) 52vw, 85vw"
               className="enter-image"
             />
             <div
@@ -31,7 +31,7 @@ export function RestaurantPage({ locale }: { locale: Locale }) {
             />
           </div>
           <div className="edge-r max-lg:edge-l pt-12 lg:col-span-6 lg:self-end lg:pt-36 lg:pb-14 lg:pl-[5vw]">
-            <h1 className="enter display-xl !text-[clamp(3.25rem,6.6vw,8.5rem)]">
+            <h1 className="enter display-xl sm:!text-[clamp(3.5rem,6.6vw,8.5rem)]">
               {t.home.restaurant.title}
             </h1>
             <p className="enter lead mt-8 max-w-[36ch] text-sand">{t.home.restaurant.text}</p>
@@ -65,13 +65,13 @@ export function RestaurantPage({ locale }: { locale: Locale }) {
         </ul>
       </section>
 
-      <section className="grid grid-cols-12 gap-y-12 pb-[clamp(6rem,13vw,14rem)]">
+      <section className="grid grid-cols-12 gap-y-12 pb-[clamp(5rem,13vw,14rem)]">
         <ImageReveal className="col-span-11 col-start-2 aspect-[4/5] md:col-span-7 md:col-start-6 md:row-start-1 md:aspect-[1/1]">
           <Photo
             photo="poolHammocks"
             locale={locale}
             focus="50% 70%"
-            sizes="(min-width: 48rem) 59vw, 92vw"
+            sizes="(min-width: 48rem) 59vw, 75vw"
           />
         </ImageReveal>
         <Reveal className="edge-l max-md:edge-r col-span-12 space-y-14 md:col-span-4 md:row-start-1 md:self-end">

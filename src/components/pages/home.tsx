@@ -55,7 +55,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section aria-labelledby="gallery-title" className="pt-[clamp(6rem,13vw,14rem)]">
+      <section aria-labelledby="gallery-title" className="pt-[clamp(5rem,13vw,14rem)]">
         <Reveal className="shell mb-10 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2 md:mb-14">
           <h2 id="gallery-title" className="display-lg">
             {t.home.gallery.title}

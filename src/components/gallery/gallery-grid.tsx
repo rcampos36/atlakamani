@@ -14,14 +14,18 @@ export function GalleryGrid({ items, strings }: { items: GalleryItem[]; strings:
   const shown = filter ? items.filter((item) => item.category === filter) : items;
   return (
     <>
-      <div role="group" aria-label={strings.filterLabel} className="flex flex-wrap gap-x-7">
+      <div role="group" aria-label={strings.filterLabel} data-strip
+        className="-mx-[var(--edge)] flex snap-x gap-x-7 overflow-x-auto overscroll-x-contain scroll-px-[var(--edge)] px-[var(--edge)] [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {[null, ...galleryCategories].map((category) => (
           <button
             key={category ?? "all"}
             type="button"
             aria-pressed={filter === category}
-            onClick={() => setFilter(category)}
-            className="min-h-11 min-w-7 text-left text-bark decoration-1 underline-offset-8 transition-colors hover:text-ink aria-pressed:text-ink aria-pressed:underline"
+            onClick={(event) => {
+              setFilter(category);
+              event.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+            }}
+            className="min-h-12 min-w-11 shrink-0 text-left whitespace-nowrap focus-visible:-outline-offset-2 active:text-ink md:min-h-11 text-bark decoration-1 underline-offset-8 transition-colors hover:text-ink aria-pressed:text-ink aria-pressed:underline"
           >
             {category ? strings.categories[category] : strings.all}
           </button>

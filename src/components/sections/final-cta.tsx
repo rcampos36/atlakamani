@@ -59,16 +59,16 @@ export function FinalCta({ locale, ending = "sunset", photo = "courtyard", focus
       <section
         data-reserve-end
         aria-labelledby="final-title"
-        className="relative flex min-h-[max(100svh,44rem)] items-end bg-ink text-ivory"
+        className="relative flex min-h-[max(92svh,36rem)] md:min-h-[max(100svh,44rem)] items-end bg-ink text-ivory"
       >
         <Parallax className="!absolute inset-0">
-          <Photo photo={photo} locale={locale} focus={focus} sizes="(min-width: 48rem) 100vw, 170vw" />
+          <Photo photo={photo} locale={locale} focus={focus} sizes="(min-width: 48rem) 100vw, 115vw" />
         </Parallax>
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgb(36_77_89),rgb(26_40_44/0.72)_30%,rgb(26_40_44/0)_72%)]"
         />
-        <div className="shell relative pt-60 pb-10">{content(heading(title ? "max-w-[20ch] !text-[clamp(2.75rem,6.4vw,8rem)]" : "max-w-[12ch]"))}</div>
+        <div className="shell relative pt-48 pb-6 md:pt-60 md:pb-10">{content(heading(title ? "max-w-[20ch] !text-[clamp(2.375rem,11.25vw,3rem)] sm:!text-[clamp(3rem,6.4vw,8rem)]" : "max-w-[12ch]"))}</div>
       </section>
     );
 
@@ -79,7 +79,7 @@ export function FinalCta({ locale, ending = "sunset", photo = "courtyard", focus
       className="relative bg-ocean text-ivory lg:flex lg:min-h-[max(118svh,54rem)] lg:items-end"
     >
       <div className="relative h-[118vw] mask-b-from-55% mask-b-to-100% sm:h-[90vw] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%] lg:mask-l-from-45% lg:mask-l-to-100% lg:mask-b-from-70%">
-        <Photo photo="sunset" locale={locale} focus="50% 48%" sizes="(min-width: 64rem) 60vw, 100vw" />
+        <Photo photo="sunset" locale={locale} focus="50% 48%" sizes="(min-width: 64rem) 60vw, 80vw" />
       </div>
       <div className="shell relative -mt-24 lg:mt-0 lg:pb-6">{content(heading("max-w-[8ch]"))}</div>
     </section>

@@ -9,15 +9,15 @@ import { routes, type Locale } from "@/lib/i18n";
 export function SurfFeature({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home.surf;
   return (
-    <section aria-labelledby="surf-title" className="mt-[clamp(6rem,13vw,14rem)] text-ivory">
+    <section aria-labelledby="surf-title" className="mt-[clamp(5rem,13vw,14rem)] text-ivory">
       <ExpandOnScroll>
-        <div className="relative flex min-h-[max(112svh,46rem)] items-end overflow-hidden bg-ink">
-          <Photo photo="boardRackClose" locale={locale} sizes="(min-width: 48rem) 100vw, 190vw" />
+        <div className="relative flex min-h-[max(92svh,34rem)] md:min-h-[max(112svh,46rem)] items-end overflow-hidden bg-ink">
+          <Photo photo="boardRackClose" locale={locale} sizes="(min-width: 48rem) 100vw, 125vw" />
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(to_top,rgb(30_24_18/0.9),rgb(30_24_18/0.5)_36%,rgb(30_24_18/0)_68%)]"
           />
-          <Reveal className="shell relative pt-60 pb-16 md:pb-24">
+          <Reveal className="shell relative pt-48 pb-14 md:pb-24">
             <h2 id="surf-title" className="display-xl max-w-[12ch]">
               {t.title}
             </h2>

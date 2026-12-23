@@ -54,7 +54,7 @@ export function PhotoRows({ items, strings, rhythm, bleed, eager }: Props) {
                       <GalleryButton
                         item={item}
                         enlarge={strings.enlarge}
-                        sizes={`(min-width: 48rem) ${share}vw, ${alone || row.length === 1 ? 100 : 50}vw`}
+                        sizes={`(min-width: 48rem) ${share}vw, ${alone || row.length === 1 ? 80 : 42}vw`}
                         eager={eager && index < 2}
                         onOpen={() => setOpen(index)}
                       />

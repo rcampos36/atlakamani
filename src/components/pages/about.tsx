@@ -9,13 +9,13 @@ export function AboutPage({ locale }: { locale: Locale }) {
   const [surfers, slow, personal] = t.sections;
   return (
     <>
-      <section className="relative flex min-h-[max(100svh,40rem)] items-end overflow-hidden bg-ink text-ivory">
+      <section className="relative flex min-h-[max(100svh,32rem)] md:min-h-[max(100svh,40rem)] items-end overflow-hidden bg-ink text-ivory">
         <Photo
           photo="courtyard"
           locale={locale}
           focus="50% 34%"
           preload
-          sizes="(min-width: 48rem) 100vw, 170vw"
+          sizes="(min-width: 48rem) 100vw, 115vw"
           className="enter-image"
         />
         <div
@@ -35,7 +35,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section className="grid grid-cols-12 gap-y-10">
         <ImageReveal className="col-span-11 col-start-2 aspect-[4/5] md:col-span-7 md:col-start-6 md:row-start-1 md:aspect-[6/7]">
-          <Photo photo="boardRackThatch" locale={locale} sizes="(min-width: 48rem) 59vw, 92vw" />
+          <Photo photo="boardRackThatch" locale={locale} sizes="(min-width: 48rem) 59vw, 75vw" />
         </ImageReveal>
         <Reveal className="edge-l col-span-12 max-md:edge-r md:col-span-4 md:row-start-1 md:self-end md:pb-6">
           <h2 className="display-lg">{surfers.title}</h2>
@@ -43,7 +43,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </Reveal>
       </section>
 
-      <section className="mt-[clamp(6rem,13vw,14rem)] grid grid-cols-12 gap-y-10">
+      <section className="mt-[clamp(5rem,13vw,14rem)] grid grid-cols-12 gap-y-10">
         <ImageReveal className="col-span-7 aspect-[3/4] md:col-span-4">
           <Photo photo="stonePath" locale={locale} sizes="(min-width: 48rem) 34vw, 60vw" />
         </ImageReveal>

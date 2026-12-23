@@ -7,13 +7,13 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import logo from "../../../public/images/branding/atlakamani-logo.png";
 
 const linkClass =
-  "inline-flex min-h-11 items-center underline-offset-6 decoration-1 hover:underline lg:min-h-9";
+  "inline-flex min-h-11 items-center underline-offset-6 decoration-1 hover:underline active:opacity-60 xl:min-h-9";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
     <footer className="bg-ocean text-ivory">
-      <div className="shell pt-24 pb-10 md:pt-36">
+      <div className="shell pt-20 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:pt-36">
         <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="flex items-center gap-3 font-display text-[2.5rem] sm:gap-4 sm:text-5xl tracking-[-0.02em]">
@@ -61,7 +61,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </p>
           </div>
         </div>
-        <div className="mt-20 flex flex-col gap-x-8 text-[0.9375rem] text-sand md:mt-28 md:flex-row md:items-center">
+        <div className="mt-14 flex flex-col gap-x-8 text-[0.9375rem] text-sand md:mt-28 md:flex-row md:items-center">
           <p className="md:mr-auto">
             © {new Date().getFullYear()} {site.name}. {t.footer.rights}
           </p>
