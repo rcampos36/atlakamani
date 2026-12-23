@@ -24,7 +24,3 @@ export function translatePath(pathname: string, target: Locale): string {
   const key = pageKeys.find((k) => locales.some((l) => routes[k][l] === clean));
   return routes[key ?? "home"][target];
 }
-
-/** ["Air conditioning", "Private bathroom"] becomes "Air conditioning, private bathroom". */
-export const sentenceList = (items: string[]) =>
-  items.map((item, i) => (i === 0 ? item : item[0].toLowerCase() + item.slice(1))).join(", ");

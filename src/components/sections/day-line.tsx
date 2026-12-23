@@ -14,7 +14,7 @@ export function DayLine({ locale, tone }: { locale: Locale; tone: "dark" | "ligh
         {meals.map((meal) => (
           <li
             key={meal.id}
-            className="border-t border-current/30 py-6 lg:absolute lg:inset-y-0 lg:left-(--left) lg:w-(--width) lg:border-0 lg:py-0"
+            className="py-3.5 lg:absolute lg:inset-y-0 lg:left-(--left) lg:w-(--width) lg:py-0"
             style={
               { "--left": percent(meal.from), "--width": `calc(${percent(START + meal.to - meal.from)})` } as never
             }

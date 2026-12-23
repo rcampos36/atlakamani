@@ -62,6 +62,8 @@ export const en: Dictionary = {
     close: "Close menu",
     language: "Language",
     skip: "Skip to content",
+    menu: "Menu",
+    closeShort: "Close",
   },
   common: {
     reserve: "Reserve",
@@ -80,16 +82,13 @@ export const en: Dictionary = {
   home: {
     hero: {
       title: "Where the ocean meets your soul",
-      text: "A small hotel by the sea, for those who come for the waves, the nature and the calm of Las Flores.",
+      text: "A small hotel by the sea, for those who come for the waves, the nature and the calm.",
       primary: "Reserve your stay",
       secondary: "Explore Atlakamani",
     },
     welcome: {
       title: "A quiet, family-style place, two minutes from the beach",
-      text: [
-        "Atlakamani was made for people who come to enjoy the waves, the nature and the true atmosphere of Playa Las Flores. Surfers arrive from across El Salvador and far beyond.",
-        "You will find comfortable rooms, breakfast, a pool and surfboards, with the kind of close attention that makes every stay feel like being at home.",
-      ],
+      text: "Surfers arrive from across El Salvador and far beyond, for the waves, the nature and the calm. We provide the room, the breakfast, the pool and the boards.",
       link: "More about us",
     },
     rooms: {
@@ -99,17 +98,16 @@ export const en: Dictionary = {
     },
     surf: {
       title: "Pick a board and walk to the water",
-      text: "The thatched hut holds boards in many sizes, for beginners and for those who have chased this wave for years. Las Flores is two minutes away.",
+      text: "The boards wait in the hut. The beach is two minutes away.",
       link: "Surfing Las Flores",
     },
     restaurant: {
       title: "The kitchen keeps the hours of the day",
-      text: "A Salvadoran breakfast when you come in from the water. Lunch and dinner served mostly with the local catch, for guests and visitors.",
+      text: "A Salvadoran breakfast, French toast or pancakes when you come in from the water. Lunch and dinner, mostly with the local catch.",
       link: "See the restaurant",
     },
     experiences: {
       title: "Surf, ride, rest",
-      text: "What you need for your trip is around the same courtyard.",
     },
     gallery: { title: "Inside the resort", link: "See all photos" },
   },
@@ -143,22 +141,10 @@ export const en: Dictionary = {
       },
     ],
     closing: "The surf, the rest and the sea are right here",
-    essentials: "At the hotel",
-    essentialsList: [
-      "Rooms for 1 to 4 guests",
-      "Breakfast, lunch and dinner",
-      "Surfboard and scooter rentals",
-      "Massages on request",
-      "Pool, hammocks and loungers",
-      "Airport transportation",
-    ],
   },
   rooms: {
     title: "Rooms to come back to after the sea",
     lead: "For one to four people. Every room has air conditioning and a private bathroom, and every morning starts with breakfast.",
-    guestsLabel: "Sleeps",
-    bedsLabel: "Beds",
-    includesLabel: "Includes",
     reserve: "Ask about this room",
     photoNote: "Photographs are illustrative. The layout and furniture of each room may vary.",
   },
@@ -166,8 +152,7 @@ export const en: Dictionary = {
     title: "A right-hander, wide sand and time to spare",
     lead: "Playa Las Flores draws surfers from all over the world. From Atlakamani you reach the water in two minutes, without hauling a board from home.",
     boardsTitle: "The board hut",
-    boardsText:
-      "Under the thatched roof there are boards in a range of sizes, for every level. Choose one, take it for the day and bring it back when the sea lets you go.",
+    boardsText: "Under the thatched roof there are boards in a range of sizes, for every level. Choose one and bring it back when the sea lets you go.",
     safety:
       "The sea and driving carry their own risks. Know your level, follow the staff's guidance and respect the conditions of the day.",
     moreTitle: "When you are out of the water",
@@ -195,8 +180,7 @@ export const en: Dictionary = {
   },
   reviews: {
     title: "What people say after staying",
-    emptyText:
-      "Our guests' reviews are on Google, complete and unedited. If you have stayed with us, yours helps more surfers find this place.",
+    emptyText: "Our guests' reviews are on Google, complete and unedited.",
     read: "Read reviews on Google",
     write: "Write a review",
     original: "See original review",

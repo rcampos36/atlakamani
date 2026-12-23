@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
-import { WhatsAppIcon } from "@/components/ui/icons";
 import { buttonClass } from "@/components/ui/button";
 import type { Dictionary } from "@/content/dictionary";
 import { site } from "@/content/site";
@@ -144,13 +143,12 @@ export function ReservationForm({ strings, rooms, locale, initialRoom = "" }: Pr
         {error}
       </p>
 
-      <div className="mt-2 border-l border-terracotta pl-5">
+      <div className="mt-2">
         <p className="text-[0.9375rem] text-bark">{strings.preview}</p>
         <p className="mt-1 text-[0.9375rem] leading-relaxed whitespace-pre-line">{message}</p>
       </div>
 
       <button type="submit" className={buttonClass("clay", "mt-8 w-full")}>
-        <WhatsAppIcon />
         {strings.submit}
       </button>
       <p className="mt-4 text-[0.9375rem] leading-relaxed text-bark">{strings.notice}</p>

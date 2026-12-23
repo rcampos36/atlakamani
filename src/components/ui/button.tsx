@@ -2,13 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const base =
-  "inline-flex min-h-13 items-center justify-center gap-3 rounded-[2px] px-7 text-base leading-tight font-medium text-center transition-colors duration-300 active:scale-[0.985]";
+  "inline-flex tide min-h-14 items-center justify-center px-9 text-center text-base leading-tight font-medium";
 
 const variants = {
-  clay: "bg-clay text-ivory hover:bg-ink",
-  ivory: "bg-ivory text-ink hover:bg-sand",
-  outline: "border border-current hover:bg-ink hover:border-ink hover:text-ivory",
-  outlineLight: "border border-ivory/60 text-ivory hover:bg-ivory hover:border-ivory hover:text-ink",
+  clay: "bg-clay text-ivory [--tide:var(--color-ocean)]",
+  ivory: "bg-ivory text-ink hover:text-ivory [--tide:var(--color-clay)]",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

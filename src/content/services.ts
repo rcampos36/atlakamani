@@ -1,5 +1,4 @@
 import type { Localized } from "@/lib/i18n";
-import type { PhotoKey } from "./images";
 
 export type ServiceId = "boards" | "scooters" | "massage" | "pool" | "transfer" | "relax";
 
@@ -67,11 +66,8 @@ export const services: Record<ServiceId, Service> = {
   },
 };
 
-export const experienceRows: { photo: PhotoKey; services: ServiceId[] }[] = [
-  { photo: "boardRackThatch", services: ["boards", "scooters"] },
-  { photo: "poolHammocks", services: ["pool", "relax"] },
-  { photo: "beach", services: ["massage", "transfer"] },
-];
+/** Order of the services on the homepage. The surf page leaves out the boards. */
+export const serviceOrder: ServiceId[] = ["boards", "scooters", "massage", "pool", "relax", "transfer"];
 
 export type Meal = {
   id: "breakfast" | "lunch" | "dinner";

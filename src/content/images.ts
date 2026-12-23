@@ -16,6 +16,8 @@ import beach from "../../public/images/surf/las-flores-beach.jpg";
 import poolHammocks from "../../public/images/experiences/pool-and-hammocks.jpg";
 import poolUmbrella from "../../public/images/experiences/pool-umbrella.jpg";
 import sunLoungers from "../../public/images/experiences/sun-loungers.jpg";
+import shore from "../../public/images/gallery/las-flores-shore.jpg";
+import paddlingOut from "../../public/images/surf/paddling-out.jpg";
 import courtyard from "../../public/images/gallery/courtyard-dusk.jpg";
 
 export type Photo = {
@@ -122,7 +124,7 @@ export const photos = {
   },
   boardRackClose: {
     src: boardRackClose,
-    focus: "50% 32%",
+    focus: "50% 38%",
     alt: {
       es: "Fila de tablas de surf apoyadas en un estante de madera, con luz de tarde",
       en: "Row of surfboards leaning on a wooden rack in afternoon light",
@@ -186,6 +188,25 @@ export const photos = {
     },
     caption: { es: "El rancho de tablas, al caer la noche", en: "The board hut at nightfall" },
   },
+  /* Two details of the homepage hero, cut from the same CC0 original. */
+  shore: {
+    src: shore,
+    focus: "30% 30%",
+    alt: {
+      es: "Palmeras, ranchos de palma y una ola rompiendo en la orilla de Playa Las Flores",
+      en: "Palms, thatched roofs and a wave breaking on the shore at Playa Las Flores",
+    },
+    caption: { es: "La orilla de Playa Las Flores", en: "The shore at Playa Las Flores" },
+  },
+  paddlingOut: {
+    src: paddlingOut,
+    focus: "50% 45%",
+    alt: {
+      es: "Surfistas remando sobre agua verde y espuma, vistos desde el aire",
+      en: "Surfers paddling over green water and foam, seen from above",
+    },
+    caption: { es: "Remando hacia la ola", en: "Paddling out" },
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
@@ -197,15 +218,15 @@ export type GalleryCategory = (typeof galleryCategories)[number];
 export const gallery: { photo: PhotoKey; category: GalleryCategory }[] = [
   { photo: "waveBarrel", category: "surf" },
   { photo: "courtyard", category: "grounds" },
-  { photo: "poolHammocks", category: "pool" },
   { photo: "boardRackClose", category: "surf" },
+  { photo: "stonePath", category: "grounds" },
   { photo: "sunset", category: "sunset" },
   { photo: "quadrupleRoom", category: "rooms" },
-  { photo: "stonePath", category: "grounds" },
+  { photo: "poolHammocks", category: "pool" },
   { photo: "diningTerrace", category: "restaurant" },
   { photo: "beach", category: "surf" },
-  { photo: "poolUmbrella", category: "pool" },
   { photo: "roomExteriors", category: "grounds" },
+  { photo: "poolUmbrella", category: "pool" },
   { photo: "privateBathroom", category: "rooms" },
   { photo: "boardRackThatch", category: "surf" },
   { photo: "sunLoungers", category: "pool" },

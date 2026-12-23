@@ -1,4 +1,3 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -10,13 +9,11 @@ export function TextLink({ href, children, className = "", newTab }: Props) {
       <a href={href} target="_blank" rel="noopener noreferrer" className={`text-link ${className}`}>
         {children}
         <span className="sr-only"> ({newTab})</span>
-        <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
       </a>
     );
   return (
     <Link href={href} className={`text-link ${className}`}>
       {children}
-      <ArrowRight size={18} strokeWidth={1.5} aria-hidden />
     </Link>
   );
 }

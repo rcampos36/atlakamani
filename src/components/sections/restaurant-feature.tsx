@@ -1,43 +1,40 @@
-import { Reveal } from "@/components/motion/reveal";
-import { Parallax } from "@/components/motion/scroll-effects";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { Photo } from "@/components/ui/photo";
 import { TextLink } from "@/components/ui/text-link";
 import { getDictionary } from "@/content/dictionary";
-import { breakfasts } from "@/content/services";
+import { formatHour, meals } from "@/content/services";
 import { routes, type Locale } from "@/lib/i18n";
-import { DayLine } from "./day-line";
 
 export function RestaurantFeature({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
-    <section aria-labelledby="restaurant-title" className="bg-palm text-ivory">
-      <div className="shell section-y">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 lg:grid-cols-12">
-          <Reveal className="flex flex-col lg:col-span-6">
-            <h2 id="restaurant-title" className="display-lg max-w-[12ch]">
-              {t.home.restaurant.title}
-            </h2>
-            <p className="lead mt-8 max-w-[42ch] text-sand">{t.home.restaurant.text}</p>
-            <div className="mt-auto pt-14">
-              <h3 className="text-sand !font-sans !text-base">{t.restaurant.breakfastNote}</h3>
-              <ul className="display-md mt-4 space-y-1.5">
-                {breakfasts.map((item) => (
-                  <li key={item.en}>{item[locale]}</li>
-                ))}
-              </ul>
-              <TextLink href={routes.restaurant[locale]} className="mt-8">
-                {t.home.restaurant.link}
-              </TextLink>
+    <section
+      aria-labelledby="restaurant-title"
+      className="grid grid-cols-1 bg-palm text-ivory lg:grid-cols-12"
+    >
+      {/* Hangs past the green ground, into the section below. */}
+      <ImageReveal className="relative z-10 mr-[var(--edge)] aspect-[4/5] lg:col-span-6 lg:-mb-44 lg:mr-0 lg:aspect-auto lg:min-h-[max(118svh,58rem)]">
+        <Photo photo="diningTerrace" locale={locale} sizes="(min-width: 64rem) 62vw, 95vw" />
+      </ImageReveal>
+      <Reveal className="edge-r max-lg:edge-l py-16 lg:col-span-5 lg:col-start-8 lg:py-[clamp(7rem,11vw,12rem)]">
+        <h2 id="restaurant-title" className="display-lg max-w-[11ch]">
+          {t.home.restaurant.title}
+        </h2>
+        <p className="lead mt-8 max-w-[36ch] text-sand">{t.home.restaurant.text}</p>
+        <dl className="mt-14 max-w-[27rem] space-y-4 lg:mt-20">
+          {meals.map((meal) => (
+            <div key={meal.id} className="flex flex-wrap items-baseline justify-between gap-x-6">
+              <dt className="display-md">{meal.name[locale]}</dt>
+              <dd className="tabular-nums">
+                <time>{formatHour(meal.from, locale)}</time> – <time>{formatHour(meal.to, locale)}</time>
+              </dd>
             </div>
-          </Reveal>
-          <Parallax className="aspect-[4/5] max-lg:-mx-5 md:max-lg:mx-0 lg:col-span-5 lg:col-start-8 lg:aspect-[3/4]">
-            <Photo photo="diningTerrace" locale={locale} sizes="(min-width: 64rem) 42vw, 100vw" />
-          </Parallax>
-        </div>
-        <Reveal className="mt-16 md:mt-24">
-          <DayLine locale={locale} tone="light" />
-        </Reveal>
-      </div>
+          ))}
+        </dl>
+        <TextLink href={routes.restaurant[locale]} className="mt-12">
+          {t.home.restaurant.link}
+        </TextLink>
+      </Reveal>
     </section>
   );
 }

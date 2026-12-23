@@ -7,22 +7,23 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import logo from "../../../public/images/branding/atlakamani-logo.png";
 
 const linkClass =
-  "inline-flex min-h-11 items-center underline-offset-4 transition-colors hover:text-clay hover:underline lg:min-h-9";
+  "inline-flex min-h-11 items-center underline-offset-6 decoration-1 hover:underline lg:min-h-9";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const year = new Date().getFullYear();
   return (
-    <footer className="bg-sand text-ink">
-      <div className="shell pt-16 pb-8 md:pt-24">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Image src={logo} alt="" width={72} height={69} className="h-17 w-auto" />
-            <p className="mt-6 max-w-[34ch]">{t.footer.description}</p>
+    <footer className="bg-ocean text-ivory">
+      <div className="shell pt-24 pb-10 md:pt-36">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="flex items-center gap-3 font-display text-[2.5rem] sm:gap-4 sm:text-5xl tracking-[-0.02em]">
+              <Image src={logo} alt="" width={64} height={61} className="h-13 w-auto sm:h-15" />
+              {site.name}
+            </p>
+            <p className="mt-6 max-w-[32ch] text-sand">{t.footer.description}</p>
           </div>
-          <nav aria-label={t.nav.footerLabel} className="lg:col-span-3 lg:col-start-6">
-            <h2 className="font-display text-2xl">{t.footer.explore}</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6">
+          <nav aria-label={t.nav.footerLabel} className="lg:col-span-3 lg:col-start-7">
+            <ul className="grid grid-cols-2 gap-x-6">
               {navPages.map((page) => (
                 <li key={page}>
                   <Link href={routes[page][locale]} className={linkClass}>
@@ -32,55 +33,37 @@ export function Footer({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </nav>
-          <div className="lg:col-span-2">
-            <h2 className="font-display text-2xl">{t.footer.contact}</h2>
-            <ul className="mt-3">
-              <li>
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                  aria-label={`WhatsApp ${site.phone.display} (${t.common.newTab})`}
-                >
-                  {site.phone.display}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                  aria-label={`Instagram (${t.common.newTab})`}
-                >
-                  Instagram
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="lg:col-span-2">
-            <h2 className="font-display text-2xl">{t.footer.find}</h2>
-            <address className="mt-4 leading-relaxed not-italic">
+          <div className="lg:col-span-3 lg:col-start-10">
+            <address className="text-sand not-italic lg:mt-1">
               {site.address.street}
               <br />
-              {site.address.city}, {site.address.region}
-              <br />
-              {site.address.country}
+              {site.address.city}, {site.address.region}, {site.address.country}
             </address>
+            <p className="mt-5 flex flex-col items-start">
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} whitespace-nowrap`}
+              >
+                WhatsApp {site.phone.display}
+                <span className="sr-only"> ({t.common.newTab})</span>
+              </a>
+              <a
+                href={site.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Instagram
+                <span className="sr-only"> ({t.common.newTab})</span>
+              </a>
+            </p>
           </div>
         </div>
-
-        <p
-          aria-hidden
-          className="mt-14 -mb-[0.08em] font-display text-[clamp(4rem,19.6vw,23rem)] leading-[0.86] tracking-[-0.045em] text-ocean select-none md:mt-20"
-        >
-          {site.name}
-        </p>
-
-        <div className="mt-10 flex flex-col gap-x-8 gap-y-2 border-t border-driftwood/40 pt-6 text-[0.9375rem] text-bark md:flex-row md:items-center">
+        <div className="mt-20 flex flex-col gap-x-8 text-[0.9375rem] text-sand md:mt-28 md:flex-row md:items-center">
           <p className="md:mr-auto">
-            © {year} {site.name}. {t.footer.rights}
+            © {new Date().getFullYear()} {site.name}. {t.footer.rights}
           </p>
           <div className="flex flex-wrap gap-x-8">
             <Link href={routes.privacy[locale]} className={linkClass}>

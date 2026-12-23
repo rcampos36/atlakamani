@@ -60,6 +60,8 @@ export const es = {
     close: "Cerrar menú",
     language: "Idioma",
     skip: "Ir al contenido",
+    menu: "Menú",
+    closeShort: "Cerrar",
   },
   common: {
     reserve: "Reservar",
@@ -78,16 +80,13 @@ export const es = {
   home: {
     hero: {
       title: "Donde el mar encuentra tu esencia",
-      text: "Un hotel pequeño junto al mar, para quienes vienen por las olas, la naturaleza y la calma de Las Flores.",
+      text: "Un hotel pequeño junto al mar, para quienes vienen por las olas, la naturaleza y la calma.",
       primary: "Reserva tu estadía",
       secondary: "Conoce Atlakamani",
     },
     welcome: {
       title: "Un lugar tranquilo y familiar, a dos minutos de la playa",
-      text: [
-        "Atlakamani nació para quienes vienen a disfrutar de las olas, la naturaleza y el auténtico ambiente de Playa Las Flores. Aquí llegan surfistas de El Salvador y de muchas otras partes.",
-        "Encontrarás habitaciones cómodas, desayuno, piscina y tablas de surf, con la atención cercana que hace que cada estadía se sienta como estar en casa.",
-      ],
+      text: "Aquí llegan surfistas de El Salvador y de muchas otras partes, por las olas, la naturaleza y la calma. Nosotros ponemos la habitación, el desayuno, la piscina y las tablas.",
       link: "Más sobre nosotros",
     },
     rooms: {
@@ -97,17 +96,16 @@ export const es = {
     },
     surf: {
       title: "Toma una tabla y camina al agua",
-      text: "El rancho guarda tablas de varios tamaños, para quien empieza y para quien lleva años buscando esta ola. Las Flores está a dos minutos.",
+      text: "Las tablas esperan en el rancho. La playa está a dos minutos.",
       link: "Surf en Las Flores",
     },
     restaurant: {
       title: "La cocina marca las horas del día",
-      text: "Desayuno salvadoreño al volver del agua. Almuerzo y cena servidos principalmente con la pesca local, para huéspedes y visitantes.",
+      text: "Desayuno típico, tostada francesa o pancakes al volver del agua. Almuerzo y cena, principalmente con la pesca local.",
       link: "Ver el restaurante",
     },
     experiences: {
       title: "Surfea, rueda, descansa",
-      text: "Lo que necesitas para tu viaje está en el mismo patio.",
     },
     gallery: { title: "El resort por dentro", link: "Ver todas las fotos" },
   },
@@ -141,22 +139,10 @@ export const es = {
       },
     ],
     closing: "El surf, el descanso y el mar están aquí mismo",
-    essentials: "En el hotel",
-    essentialsList: [
-      "Habitaciones para 1 a 4 huéspedes",
-      "Desayuno, almuerzo y cena",
-      "Alquiler de tablas y motos",
-      "Masajes bajo solicitud",
-      "Piscina, hamacas y camastros",
-      "Traslado al aeropuerto",
-    ],
   },
   rooms: {
     title: "Habitaciones para volver del mar",
     lead: "De una a cuatro personas. Todas tienen aire acondicionado y baño privado, y todas despiertan con desayuno.",
-    guestsLabel: "Capacidad",
-    bedsLabel: "Camas",
-    includesLabel: "Incluye",
     reserve: "Consultar esta habitación",
     photoNote:
       "Las fotografías son ilustrativas. La distribución y el mobiliario de cada habitación pueden variar.",
@@ -165,8 +151,7 @@ export const es = {
     title: "Una derecha, arena amplia y tiempo de sobra",
     lead: "Playa Las Flores atrae a surfistas de todo el mundo. Desde Atlakamani llegas al agua en dos minutos y sin cargar una tabla desde tu país.",
     boardsTitle: "El rancho de tablas",
-    boardsText:
-      "Bajo el techo de palma hay tablas de variedad de tamaños, para todos los niveles. Eliges una, la llevas por el día y la devuelves cuando el mar te suelte.",
+    boardsText: "Bajo el techo de palma hay tablas de varios tamaños, para todos los niveles. Eliges una y la devuelves cuando el mar te suelte.",
     safety:
       "El mar y la conducción implican riesgos propios. Conoce tu nivel, sigue las indicaciones del personal y respeta las condiciones del día.",
     moreTitle: "Cuando no estás en el agua",
@@ -194,8 +179,7 @@ export const es = {
   },
   reviews: {
     title: "Lo que cuentan quienes ya vinieron",
-    emptyText:
-      "Las opiniones de nuestros huéspedes están en Google, completas y sin editar. Si ya te hospedaste con nosotros, la tuya ayuda a que más surfistas encuentren este lugar.",
+    emptyText: "Las opiniones de nuestros huéspedes están en Google, completas y sin editar.",
     read: "Leer reseñas en Google",
     write: "Escribir una reseña",
     original: "Ver reseña original",

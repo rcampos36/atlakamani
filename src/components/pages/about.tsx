@@ -1,7 +1,5 @@
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
-import { Parallax } from "@/components/motion/scroll-effects";
 import { FinalCta } from "@/components/sections/final-cta";
-import { PageIntro } from "@/components/sections/page-intro";
 import { Photo } from "@/components/ui/photo";
 import { getDictionary } from "@/content/dictionary";
 import type { Locale } from "@/lib/i18n";
@@ -11,67 +9,61 @@ export function AboutPage({ locale }: { locale: Locale }) {
   const [surfers, slow, personal] = t.sections;
   return (
     <>
-      <PageIntro title={t.title} lead={t.lead} locale={locale} photo="courtyard" />
-
-      <div className="shell section-y">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-12 md:items-center">
-          <ImageReveal className="relative aspect-[3/4] md:col-span-5">
-            <Photo photo="boardRackThatch" locale={locale} sizes="(min-width: 48rem) 42vw, 100vw" />
-          </ImageReveal>
-          <Reveal className="md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-7">
-            <h2 className="display-lg">{surfers.title}</h2>
-            <p className="lead mt-6 max-w-[44ch] text-bark">{surfers.text}</p>
-          </Reveal>
-        </div>
-
-        <div className="mt-20 grid grid-cols-1 gap-x-10 gap-y-10 md:mt-36 md:grid-cols-12 md:items-end">
-          <Reveal className="md:col-span-4">
-            <h2 className="display-lg">{slow.title}</h2>
-            <p className="lead mt-6 max-w-[40ch] text-bark">{slow.text}</p>
-          </Reveal>
-          <div className="grid grid-cols-2 items-end gap-3 md:col-span-7 md:col-start-6 md:gap-5">
-            <ImageReveal className="relative aspect-[3/4]">
-              <Photo photo="stonePath" locale={locale} sizes="(min-width: 48rem) 29vw, 50vw" />
-            </ImageReveal>
-            <ImageReveal className="relative aspect-[3/4] md:mb-24" delay={0.12}>
-              <Photo photo="sunLoungers" locale={locale} sizes="(min-width: 48rem) 29vw, 50vw" />
-            </ImageReveal>
-          </div>
-        </div>
-      </div>
-
-      <section className="bg-sand">
-        <div className="shell section-y grid grid-cols-1 gap-x-10 gap-y-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <h2 className="display-lg">{personal.title}</h2>
-            <p className="lead mt-6 max-w-[44ch] text-bark">{personal.text}</p>
-          </Reveal>
-          <Reveal className="lg:col-span-5 lg:col-start-8">
-            <h3 className="text-bark !font-sans !text-base">{t.essentials}</h3>
-            <ul className="display-md mt-3 !text-[clamp(1.5rem,2vw,2.125rem)]">
-              {t.essentialsList.map((item) => (
-                <li key={item} className="border-b border-driftwood/40 py-4">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="relative">
-        <Parallax className="h-[max(80svh,36rem)]">
-          <Photo photo="beach" locale={locale} sizes="100vw" focus="50% 40%" />
-        </Parallax>
+      <section className="relative flex min-h-[max(100svh,40rem)] items-end overflow-hidden bg-ink text-ivory">
+        <Photo
+          photo="courtyard"
+          locale={locale}
+          focus="50% 34%"
+          preload
+          sizes="(min-width: 48rem) 100vw, 170vw"
+          className="enter-image"
+        />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_34_38/0.72),rgb(20_34_38/0)_62%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(22_26_24/0.6),rgb(22_26_24/0)_24%,rgb(22_26_24/0)_42%,rgb(22_26_24/0.82))]"
         />
-        <Reveal className="shell absolute inset-x-0 bottom-0 pb-14 text-ivory md:pb-20">
-          <h2 className="display-lg max-w-[16ch]">{t.closing}</h2>
+        <h1 className="enter shell display-xl relative pt-40 pb-12 md:pb-20">
+          <span className="block max-w-[13ch]">{t.title}</span>
+        </h1>
+      </section>
+
+      <Reveal className="shell section-y">
+        <p className="font-display text-[clamp(1.875rem,3.7vw,4.25rem)] leading-[1.12] tracking-[-0.02em] text-pretty lg:ml-[16.6%] lg:max-w-[27ch]">
+          {t.lead}
+        </p>
+      </Reveal>
+
+      <section className="grid grid-cols-12 gap-y-10">
+        <ImageReveal className="col-span-11 col-start-2 aspect-[4/5] md:col-span-7 md:col-start-6 md:row-start-1 md:aspect-[6/7]">
+          <Photo photo="boardRackThatch" locale={locale} sizes="(min-width: 48rem) 59vw, 92vw" />
+        </ImageReveal>
+        <Reveal className="edge-l col-span-12 max-md:edge-r md:col-span-4 md:row-start-1 md:self-end md:pb-6">
+          <h2 className="display-lg">{surfers.title}</h2>
+          <p className="lead mt-6 max-w-[34ch] text-bark">{surfers.text}</p>
         </Reveal>
       </section>
-      <FinalCta locale={locale} />
+
+      <section className="mt-[clamp(6rem,13vw,14rem)] grid grid-cols-12 gap-y-10">
+        <ImageReveal className="col-span-7 aspect-[3/4] md:col-span-4">
+          <Photo photo="stonePath" locale={locale} sizes="(min-width: 48rem) 34vw, 60vw" />
+        </ImageReveal>
+        <ImageReveal className="col-span-5 mt-20 ml-3 aspect-[2/3] md:col-span-3 md:mt-40 md:ml-6" delay={0.15}>
+          <Photo photo="sunLoungers" locale={locale} sizes="(min-width: 48rem) 25vw, 42vw" />
+        </ImageReveal>
+        <Reveal className="edge-r col-span-12 max-md:edge-l md:col-span-4 md:col-start-9 md:pt-10">
+          <h2 className="display-lg">{slow.title}</h2>
+          <p className="lead mt-6 max-w-[34ch] text-bark">{slow.text}</p>
+        </Reveal>
+      </section>
+
+      <Reveal className="shell section-y">
+        <div className="lg:ml-[33.3%]">
+          <h2 className="display-lg">{personal.title}</h2>
+          <p className="lead mt-6 max-w-[40ch] text-bark">{personal.text}</p>
+        </div>
+      </Reveal>
+
+      <FinalCta locale={locale} ending="photo" photo="beach" focus="50% 34%" title={t.closing} />
     </>
   );
 }

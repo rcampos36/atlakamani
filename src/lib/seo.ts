@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/content/dictionary";
 import { rooms, lowestRate } from "@/content/rooms";
-import { meals } from "@/content/services";
+import { meals, services } from "@/content/services";
 import { site } from "@/content/site";
 import { routes, type Locale, type PageKey } from "./i18n";
 
@@ -83,7 +83,7 @@ export function hotelJsonLd(locale: Locale) {
     sameAs: [site.instagram.url],
     priceRange: `$${lowestRate}–$${Math.max(...rooms.map((r) => r.rate))}`,
     currenciesAccepted: "USD",
-    amenityFeature: [...t.common.amenities, t.about.essentialsList[4]].map((name) => ({
+    amenityFeature: [...t.common.amenities, services.pool.name[locale]].map((name) => ({
       "@type": "LocationFeatureSpecification",
       name,
       value: true,

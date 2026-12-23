@@ -7,27 +7,32 @@ import { routes, type Locale } from "@/lib/i18n";
 export function Welcome({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home.welcome;
   return (
-    <section aria-labelledby="welcome-title" className="lg:grid lg:grid-cols-12">
-      <ImageReveal className="relative aspect-[4/5] lg:col-span-6 lg:aspect-auto lg:min-h-[max(56rem,100svh)]">
-        <Photo photo="courtyard" locale={locale} sizes="(min-width: 64rem) 50vw, 100vw" />
-      </ImageReveal>
-      <div className="shell flex flex-col justify-between gap-16 py-16 md:py-24 lg:col-span-6 lg:py-32 lg:pr-16 lg:pl-[clamp(3rem,7vw,8rem)]">
-        <Reveal>
-          <h2 id="welcome-title" className="display-lg max-w-[13ch] !text-[clamp(2.625rem,4.6vw,5.25rem)]">
-            {t.title}
-          </h2>
-          <div className="lead mt-8 max-w-[46ch] space-y-5 text-bark">
-            {t.text.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <TextLink href={routes.about[locale]} className="mt-6">
-            {t.link}
-          </TextLink>
-        </Reveal>
-        <ImageReveal className="relative aspect-[5/4] w-4/5 self-end lg:w-[62%]">
-          <Photo photo="poolUmbrella" locale={locale} sizes="(min-width: 64rem) 30vw, 80vw" />
+    <section aria-labelledby="welcome-title" className="pt-[clamp(6rem,13vw,14rem)]">
+      <Reveal className="shell">
+        <h2 id="welcome-title" className="display-lg max-w-[19ch] !text-[clamp(2.75rem,7vw,8.5rem)]">
+          {t.title}
+        </h2>
+      </Reveal>
+      <div className="mt-14 grid grid-cols-12 gap-y-14 md:mt-24">
+        <ImageReveal className="col-span-11 aspect-[4/5] md:col-span-7 md:aspect-[5/6]">
+          <Photo photo="courtyard" locale={locale} sizes="(min-width: 48rem) 59vw, 92vw" />
         </ImageReveal>
+        <div className="col-span-12 flex flex-col justify-between gap-16 md:col-span-4 md:col-start-9">
+          <Reveal className="edge-r max-md:edge-l">
+            <p className="lead max-w-[34ch] text-bark">{t.text}</p>
+            <TextLink href={routes.about[locale]} className="mt-5">
+              {t.link}
+            </TextLink>
+          </Reveal>
+          <ImageReveal className="aspect-[4/5] w-3/5 self-end md:-mb-28 md:w-full">
+            <Photo
+              photo="poolUmbrella"
+              locale={locale}
+              focus="40% 60%"
+              sizes="(min-width: 48rem) 34vw, 60vw"
+            />
+          </ImageReveal>
+        </div>
       </div>
     </section>
   );

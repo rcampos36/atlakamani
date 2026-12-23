@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image";
-import { ButtonLink } from "@/components/ui/button";
+import { TextLink } from "@/components/ui/text-link";
 import { ReserveButton } from "@/components/reservation/reservation-provider";
 import { getDictionary } from "@/content/dictionary";
 import { heroPhoto } from "@/content/images";
@@ -77,7 +77,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
       <div className="shell relative flex grow flex-col justify-end pt-26 pb-8 md:pt-32 md:pb-14">
         <div className="relative isolate max-md:before:absolute max-md:before:-inset-x-16 max-md:before:-top-24 max-md:before:-bottom-8 max-md:before:-z-10 max-md:before:bg-[linear-gradient(to_bottom,rgb(20_41_47/0),rgb(20_41_47/0.62)_6rem,rgb(20_41_47/0.7)_50%,rgb(20_41_47/0.88))] max-md:before:content-['']">
-          <h1 className="enter display-xl max-w-[11ch] md:max-w-[18ch]">{t.home.hero.title}</h1>
+          <h1 className="enter display-xl max-w-[11ch] md:max-w-[21ch]">{t.home.hero.title}</h1>
           <div
             className="enter mt-6 flex flex-col gap-8 md:mt-10 lg:flex-row lg:items-end lg:justify-between"
             style={{ "--delay": "180ms" } as never}
@@ -86,11 +86,9 @@ export function Hero({ locale }: { locale: Locale }) {
               <p className="lead">{t.home.hero.text}</p>
               <p className="mt-3 text-sand">{t.common.place}</p>
             </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <div className="flex shrink-0 flex-wrap items-center gap-x-9 gap-y-3">
               <ReserveButton variant="ivory">{t.home.hero.primary}</ReserveButton>
-              <ButtonLink href={routes.about[locale]} variant="outlineLight">
-                {t.home.hero.secondary}
-              </ButtonLink>
+              <TextLink href={routes.about[locale]}>{t.home.hero.secondary}</TextLink>
             </div>
           </div>
         </div>

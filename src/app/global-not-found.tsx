@@ -10,8 +10,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="es" className={fontVariables}>
       <body className="bg-ocean text-ivory">
-        <main className="shell relative flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-14">
-          <span aria-hidden className="wave-mark absolute -top-10 -right-20 size-120 opacity-[0.08]" />
+        <main className="shell flex min-h-svh flex-col justify-end pt-24 pb-14">
           <h1 className="display-xl max-w-[12ch]">Esta ola ya pasó</h1>
           <p className="lead mt-6 text-sand">La página que buscas no existe o cambió de lugar.</p>
           <p lang="en" className="mt-1 text-sand">

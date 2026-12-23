@@ -52,10 +52,14 @@ browser and opens it to the resort's number. Nothing is stored or sent anywhere 
 
 ## Replacing or adding photos
 
-The homepage hero is the one photo that did not come from the resort. It is
+One photo did not come from the resort: the aerial view in the homepage hero. It is
 ["Punta Mango (DJI 0927 (1))"](https://commons.wikimedia.org/wiki/File:Punta_Mango_(DJI_0927_(1)).jpg)
 by Casa Presidencial El Salvador, released under CC0 (free for commercial use, no credit required).
-It has a wide and a portrait version, both set in `heroPhoto`.
+The hero uses a wide and a portrait version, both set in `heroPhoto`. Two more crops of the same
+photo, `shore` and `paddlingOut`, appear on the inner pages. None of them is in the gallery, whose
+text says every picture there is of Atlakamani and its beach.
+
+All photos share one warm color grade, so a new one may need its tones adjusted to match.
 
 Put the file in the matching `public/images` folder and register it in `src/content/images.ts`.
 Use originals at least 2400px wide for full-width sections. The current files come from the

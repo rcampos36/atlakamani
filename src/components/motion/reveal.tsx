@@ -5,42 +5,50 @@ import type { ReactNode } from "react";
 
 type Props = { children: ReactNode; className?: string; delay?: number };
 
-/** Gentle fade and rise for text blocks. */
+const TIDE = [0.22, 0.7, 0.2, 1] as const;
+
+/** Text surfaces in place. It never slides, so reading is not interrupted. */
 export function Reveal({ children, className, delay = 0 }: Props) {
   return (
     <m.div
       data-reveal
       className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 1.1, ease: [0.22, 0.7, 0.2, 1], delay }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 1.4, ease: "easeOut", delay }}
     >
       {children}
     </m.div>
   );
 }
 
-/** Slow reveal for photographs: the frame opens while the image settles. */
+/** Photographs are uncovered from the bottom up while the picture settles. */
 export function ImageReveal({ children, className, delay = 0 }: Props) {
   return (
     <m.div
-      data-reveal
-      className={`overflow-hidden ${className ?? ""}`}
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 1.3, ease: [0.22, 0.7, 0.2, 1], delay }}
+      className={className}
+      initial="covered"
+      whileInView="open"
+      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
     >
       <m.div
         data-reveal
-        className="h-full w-full"
-        initial={{ scale: 1.12 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 2.2, ease: [0.22, 0.7, 0.2, 1], delay }}
+        className="relative h-full w-full overflow-hidden"
+        variants={{
+          covered: { clipPath: "inset(100% 0% 0% 0%)" },
+          open: { clipPath: "inset(0% 0% 0% 0%)" },
+        }}
+        transition={{ duration: 1.7, ease: TIDE, delay }}
       >
-        {children}
+        <m.div
+          data-reveal
+          className="h-full w-full"
+          variants={{ covered: { scale: 1.14 }, open: { scale: 1 } }}
+          transition={{ duration: 2.4, ease: TIDE, delay }}
+        >
+          {children}
+        </m.div>
       </m.div>
     </m.div>
   );

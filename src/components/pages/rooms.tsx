@@ -1,79 +1,119 @@
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { ReserveButton } from "@/components/reservation/reservation-provider";
 import { FinalCta } from "@/components/sections/final-cta";
-import { PageIntro } from "@/components/sections/page-intro";
 import { Photo } from "@/components/ui/photo";
 import { getDictionary } from "@/content/dictionary";
-import { photos } from "@/content/images";
-import { rooms } from "@/content/rooms";
-import { sentenceList, type Locale } from "@/lib/i18n";
+import { photos, type PhotoKey } from "@/content/images";
+import { rooms, type Room } from "@/content/rooms";
+import type { Locale } from "@/lib/i18n";
+
+function RoomText({ room, locale }: { room: Room; locale: Locale }) {
+  const t = getDictionary(locale);
+  return (
+    <Reveal>
+      <h2 className="display-lg !text-[clamp(2.5rem,4.2vw,4.75rem)]">{room.name[locale]}</h2>
+      <p className="mt-3 flex items-baseline gap-2.5">
+        <span className="display-md text-clay">${room.rate}</span>
+        <span className="text-bark">USD {t.common.perNight}</span>
+      </p>
+      <p className="mt-5 max-w-[38ch]">{room.description[locale]}</p>
+      <p className="mt-1 text-bark">
+        {room.guests} {room.guests === 1 ? t.common.guest : t.common.guests}
+      </p>
+      <ReserveButton room={room.id} className="mt-7 md:max-lg:!px-4">
+        {t.rooms.reserve}
+      </ReserveButton>
+    </Reveal>
+  );
+}
+
+function Caption({ photo, locale }: { photo: PhotoKey; locale: Locale }) {
+  return (
+    <figcaption className="mt-3 text-[0.9375rem] text-bark">{photos[photo].caption[locale]}</figcaption>
+  );
+}
 
 export function RoomsPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const label = "text-[0.9375rem] text-bark";
+  const [single, double, triple, quadruple] = rooms;
   return (
     <>
-      <PageIntro title={t.rooms.title} lead={t.rooms.lead} locale={locale} photo="quadrupleRoom" />
-
-      <div className="shell section-y">
-        <Reveal className="inlay pt-6">
-          <p className="max-w-[70ch] text-bark">{t.common.ratesNote}</p>
-        </Reveal>
-
-        <div className="mt-16 space-y-20 md:mt-24 md:space-y-36">
-          {rooms.map((room, i) => {
-            const flipped = i % 2 === 1;
-            return (
-              <article
-                key={room.id}
-                id={room.id}
-                className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-12 md:items-end"
-              >
-                <figure
-                  className={
-                    flipped ? "md:order-2 md:col-span-6 md:col-start-7" : "md:col-span-5"
-                  }
-                >
-                  <ImageReveal className={`relative ${flipped ? "aspect-[5/6]" : "aspect-[4/5]"}`}>
-                    <Photo photo={room.photo} locale={locale} sizes="(min-width: 48rem) 50vw, 100vw" />
-                  </ImageReveal>
-                  <figcaption className={`mt-3 ${label}`}>
-                    {photos[room.photo].caption[locale]}
-                  </figcaption>
-                </figure>
-                <Reveal className={flipped ? "md:order-1 md:col-span-5" : "md:col-span-6 md:col-start-7"}>
-                  <h2 className="display-lg">{room.name[locale]}</h2>
-                  <p className="lead mt-5 max-w-[42ch] text-bark">{room.description[locale]}</p>
-                  <p className="mt-8 flex items-baseline gap-3">
-                    <span className="display-lg lining-nums">${room.rate}</span>
-                    <span className="text-bark">USD {t.common.perNight}</span>
-                  </p>
-                  <dl className="mt-6 divide-y divide-driftwood/35 border-y border-driftwood/35">
-                    {[
-                      [
-                        t.rooms.guestsLabel,
-                        `${room.guests} ${room.guests === 1 ? t.common.guest : t.common.guests}`,
-                      ],
-                      ...(room.beds ? [[t.rooms.bedsLabel, room.beds[locale]]] : []),
-                      [t.rooms.includesLabel, sentenceList(t.common.amenities)],
-                    ].map(([term, value]) => (
-                      <div key={term} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5">
-                        <dt className="text-bark">{term}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <ReserveButton room={room.id} className="mt-8 max-sm:w-full">
-                    {t.rooms.reserve}
-                  </ReserveButton>
-                </Reveal>
-              </article>
-            );
-          })}
+      <section className="pt-32 md:pt-48">
+        <h1 className="enter shell display-xl">
+          <span className="block max-w-[12ch]">{t.rooms.title}</span>
+        </h1>
+        <div className="mt-12 grid grid-cols-12 items-end gap-y-10 md:mt-20">
+          <div className="relative col-span-11 aspect-[4/5] overflow-hidden md:col-span-8 md:aspect-[6/5]">
+            <Photo
+              photo="roomExteriors"
+              locale={locale}
+              focus="50% 46%"
+              preload
+              sizes="(min-width: 48rem) 68vw, 92vw"
+              className="enter-image"
+            />
+          </div>
+          <div className="edge-r max-md:edge-l col-span-12 md:col-span-4 md:pl-10 lg:pl-16">
+            <p className="lead max-w-[32ch]">{t.rooms.lead}</p>
+            <p className="mt-6 max-w-[42ch] text-[0.9375rem] text-bark">{t.common.ratesNote}</p>
+          </div>
         </div>
-        <p className={`mt-20 max-w-[60ch] ${label}`}>{t.rooms.photoNote}</p>
+      </section>
+
+      {/* Two pictures out of step, each with its room written below. */}
+      <div className="grid grid-cols-12 items-start gap-y-20 pt-[clamp(6rem,13vw,14rem)]">
+        <article id={single.id} className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-2">
+          <figure>
+            <ImageReveal className="aspect-[4/5] max-md:ml-[16.6%] md:ml-[var(--edge)] lg:ml-0">
+              <Photo photo={single.photo} locale={locale} sizes="(min-width: 48rem) 45vw, 84vw" />
+            </ImageReveal>
+            <div className="max-md:ml-[16.6%] md:ml-[var(--edge)] lg:ml-0">
+              <Caption photo={single.photo} locale={locale} />
+            </div>
+          </figure>
+          <div className="edge-l max-md:edge-r mt-8 lg:pl-0">
+            <RoomText room={single} locale={locale} />
+          </div>
+        </article>
+        <article
+          id={double.id}
+          className="col-span-12 md:col-span-5 md:col-start-8 md:mt-56 lg:col-span-4 lg:col-start-8 lg:mt-80"
+        >
+          <figure className="edge-l md:pl-0 md:max-lg:edge-r">
+            <ImageReveal className="aspect-[5/6] max-md:mr-[25%]">
+              <Photo photo={double.photo} locale={locale} sizes="(min-width: 48rem) 38vw, 75vw" />
+            </ImageReveal>
+            <Caption photo={double.photo} locale={locale} />
+          </figure>
+          <div className="edge-r max-md:edge-l mt-8 lg:pr-0">
+            <RoomText room={double} locale={locale} />
+          </div>
+        </article>
       </div>
-      <FinalCta locale={locale} photo="courtyard" />
+
+      {/* The one photographed bedroom sleeps four, so it accompanies the two larger rooms. */}
+      <div className="grid grid-cols-12 gap-y-14 pt-[clamp(6rem,13vw,14rem)]">
+        <figure className="col-span-12 md:col-span-7">
+          <ImageReveal className="aspect-[4/5] lg:aspect-[8/9]">
+            <Photo photo="quadrupleRoom" locale={locale} sizes="(min-width: 48rem) 59vw, 100vw" />
+          </ImageReveal>
+          <div className="edge-l">
+            <Caption photo="quadrupleRoom" locale={locale} />
+          </div>
+        </figure>
+        <div className="edge-r max-md:edge-l col-span-12 flex flex-col justify-between gap-20 md:col-span-4 md:col-start-9 md:pb-10">
+          {[triple, quadruple].map((room) => (
+            <article key={room.id} id={room.id}>
+              <RoomText room={room} locale={locale} />
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="shell pt-14 pb-[clamp(6rem,11vw,12rem)]">
+        <p className="max-w-[60ch] text-[0.9375rem] text-bark lg:ml-[66.6%] lg:max-w-[40ch]">{t.rooms.photoNote}</p>
+      </div>
+      <FinalCta locale={locale} ending="photo" photo="courtyard" focus="50% 36%" />
     </>
   );
 }

@@ -21,9 +21,21 @@
 
 @layer base {
   html {
+    --edge: 1.25rem;
     background: var(--color-ivory);
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (width >= 48rem) {
+    html {
+      --edge: 2.5rem;
+    }
+  }
+  @media (width >= 80rem) {
+    html {
+      --edge: max(4rem, calc((100vw - 110rem) / 2 + 4rem));
+    }
   }
 
   html:has(dialog[open]) {
@@ -44,7 +56,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 400;
     text-wrap: balance;
   }
 
@@ -83,35 +95,44 @@
   }
 }
 
+/* Distance from the screen edge to the text, for layouts whose photos run off the page. */
+@utility edge-l {
+  padding-left: var(--edge);
+}
+
+@utility edge-r {
+  padding-right: var(--edge);
+}
+
 @utility section-y {
-  padding-block: clamp(5rem, 11vw, 11rem);
+  padding-block: clamp(6rem, 13vw, 14rem);
 }
 
 @utility display-xl {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: clamp(3.25rem, 8.6vw, 10rem);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+  font-size: clamp(3.25rem, 9vw, 11.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
 }
 
 @utility display-lg {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: clamp(2.625rem, 5.4vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.022em;
+  font-size: clamp(2.625rem, 5.6vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.026em;
 }
 
 @utility display-md {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: clamp(1.875rem, 2.9vw, 3.25rem);
+  font-size: clamp(1.875rem, 2.7vw, 3.125rem);
   line-height: 1.08;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.014em;
 }
 
 @utility lead {
@@ -119,29 +140,9 @@
   line-height: 1.6;
 }
 
-/*
- * The inlay: the resort's patio is crossed by terracotta bands that meet at
- * small pebble squares. The same line and square mark the start of a section.
- */
-@utility inlay {
-  position: relative;
-  border-top: 1px solid color-mix(in srgb, var(--color-terracotta) 65%, transparent);
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: 0;
-    width: 9px;
-    height: 9px;
-    background: var(--color-terracotta);
-  }
-}
-
 @utility text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
   min-height: 2.75rem;
   font-weight: 500;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.5rem) / 100% 1px no-repeat;
@@ -174,18 +175,11 @@
   }
 }
 
-/* The resort's wave symbol, cut from the original logo so it can take any color. */
-@utility wave-mark {
-  background: currentColor;
-  mask: url("/images/branding/atlakamani-mark.png") center / contain no-repeat;
-}
-
 /* ---------- Entrances. CSS only, so the first paint never waits for JS. ---------- */
 
-@keyframes rise {
+@keyframes surface {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
   }
 }
 
@@ -196,12 +190,34 @@
 }
 
 @utility enter {
-  animation: rise 1.1s var(--ease-tide) both;
+  animation: surface 1.6s var(--ease-tide) both;
   animation-delay: var(--delay, 0ms);
 }
 
 @utility enter-image {
   animation: settle 2.8s var(--ease-tide) both;
+}
+
+/* A button fills from below, the way the tide comes up the sand. */
+@utility tide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 450ms var(--ease-tide);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--tide);
+    transform: translateY(101%);
+    transition: transform 650ms var(--ease-tide);
+  }
+
+  &:hover::before {
+    transform: none;
+  }
 }
 
 /* ---------- Dialogs ---------- */
