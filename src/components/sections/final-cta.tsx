@@ -66,7 +66,7 @@ export function FinalCta({ locale, ending = "sunset", photo = "courtyard", focus
         </Parallax>
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(36_77_89),rgb(26_40_44/0.72)_30%,rgb(26_40_44/0)_72%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(36_77_89),rgb(26_40_44/0.76)_58%,rgb(26_40_44/0)_94%)] md:bg-[linear-gradient(to_top,rgb(36_77_89),rgb(26_40_44/0.72)_30%,rgb(26_40_44/0)_72%)]"
         />
         <div className="shell relative pt-48 pb-6 md:pt-60 md:pb-10">{content(heading(title ? "max-w-[20ch] !text-[clamp(2.375rem,11.25vw,3rem)] sm:!text-[clamp(3rem,6.4vw,8rem)]" : "max-w-[12ch]"))}</div>
       </section>

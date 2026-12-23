@@ -73,7 +73,7 @@ export function Hero({ locale }: { locale: Locale }) {
           On phones the lower shade belongs to the text block, so it fits any screen height. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(20_41_47/0.6),rgb(20_41_47/0.08)_20%,rgb(20_41_47/0)_32%)] md:bg-[linear-gradient(to_bottom,rgb(20_41_47/0.62),rgb(20_41_47/0.1)_20%,rgb(20_41_47/0)_36%,rgb(20_41_47/0.55)_64%,rgb(20_41_47/0.84))]"
+        className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(20_41_47/0.74),rgb(20_41_47/0.64)_3.75rem,rgb(20_41_47/0.12)_10rem,rgb(20_41_47/0)_14rem)] md:bg-[linear-gradient(to_bottom,rgb(20_41_47/0.76),rgb(20_41_47/0.68)_5rem,rgb(20_41_47/0.14)_14rem,rgb(20_41_47/0.04)_36%,rgb(20_41_47/0.6)_62%,rgb(20_41_47/0.84))]"
       />
 
       <div className="shell relative flex grow flex-col justify-end pt-26 pb-7 md:pt-32 md:pb-14">

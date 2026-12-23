@@ -15,7 +15,7 @@ export function SurfFeature({ locale }: { locale: Locale }) {
           <Photo photo="boardRackClose" locale={locale} sizes="(min-width: 48rem) 100vw, 125vw" />
           <div
             aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(to_top,rgb(30_24_18/0.9),rgb(30_24_18/0.5)_36%,rgb(30_24_18/0)_68%)]"
+            className="absolute inset-0 bg-[linear-gradient(to_top,rgb(30_24_18/0.9),rgb(30_24_18/0.68)_56%,rgb(30_24_18/0)_92%)] md:bg-[linear-gradient(to_top,rgb(30_24_18/0.9),rgb(30_24_18/0.62)_46%,rgb(30_24_18/0)_80%)]"
           />
           <Reveal className="shell relative pt-48 pb-14 md:pb-24">
             <h2 id="surf-title" className="display-xl max-w-[12ch]">

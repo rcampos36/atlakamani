@@ -17,7 +17,7 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
     <html lang={locale} className={fontVariables}>
       <body>
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+          <style>{`[data-reveal],[data-scroll-effect]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
         <a
           href="#main"

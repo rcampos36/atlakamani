@@ -20,7 +20,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(22_26_24/0.6),rgb(22_26_24/0)_24%,rgb(22_26_24/0)_42%,rgb(22_26_24/0.82))]"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(22_26_24/0.72),rgb(22_26_24/0.6)_5rem,rgb(22_26_24/0)_28%,rgb(22_26_24/0)_42%,rgb(22_26_24/0.82))]"
         />
         <h1 className="enter shell display-xl relative pt-40 pb-12 md:pb-20">
           <span className="block max-w-[13ch]">{t.title}</span>

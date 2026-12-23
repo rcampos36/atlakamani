@@ -199,6 +199,11 @@
   &:focus-visible {
     outline-offset: 2px;
   }
+  /* Focus sits on the day, month or year inside, so :focus-visible misses the field. */
+  &[type="date"]:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
 }
 
 /* ---------- Entrances. CSS only, so the first paint never waits for JS. ---------- */
@@ -250,6 +255,13 @@
   &:active::before {
     transform: none;
     transition-duration: 160ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-effect] {
+    clip-path: none !important;
+    transform: none !important;
   }
 }
 
